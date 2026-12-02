@@ -1,0 +1,30 @@
+{
+  "name": "web-inspector",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that inspects images, links and the design system of the current page.",
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build:popup": "vite build",
+    "build:content": "vite build --config vite.scripts.config.js --mode content",
+    "build:design": "vite build --config vite.scripts.config.js --mode design",
+    "build:worker": "vite build --config vite.scripts.config.js --mode worker",
+    "build": "npm run clean && npm run build:popup && npm run build:content && npm run build:design && npm run build:worker",
+    "watch": "npm run build && concurrently -k -n popup,content,design,worker \"vite build --watch\" \"vite build --config vite.scripts.config.js --mode content --watch\" \"vite build --config vite.scripts.config.js --mode design --watch\" \"vite build --config vite.scripts.config.js --mode worker --watch\"",
+    "zip": "npm run build && node scripts/zip.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "vite": "^5.4.11"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4.24.0"
+  }
+}
